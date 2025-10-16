@@ -7,41 +7,38 @@ info:
     email: bets@example.com
   license:
     name: MIT License
-    url: 'https://opensource.org/licenses/MIT'
+    url: "https://opensource.org/licenses/MIT"
 servers:
-  -
-    url: 'http://localhost:9999/api'
+  - url: "http://localhost:9999/api"
     description: Development Environment
-  -
-    url: 'https://bets.api.com'
+  - url: "https://bets.api.com"
     description: Production
 paths:
-  '/players/{player-id}':
+  "/players/{player-id}":
     get:
       tags:
         - players
       parameters:
-        -
-          name: player-id
-          description: Player ID
+        - name: player-id
+          description: Player id
           schema:
             format: string
             type: string
           in: path
           required: true
       responses:
-        '200':
+        "200":
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/user-data'
+                $ref: "#/components/schemas/user-data"
               examples:
                 data:
                   value:
                     name: Joe Doe
                     email: joe@doe.com
           description: 200 response
-        '404':
+        "404":
           content:
             application/json:
               examples:
@@ -56,7 +53,7 @@ components:
   schemas:
     user-data:
       title: Root Type for user-data
-      description: ''
+      description: ""
       type: object
       properties:
         name:
@@ -67,6 +64,5 @@ components:
         name: Joe Doe
         email: joe@doe.com
 tags:
-  -
-    name: players
+  - name: players
     description: Everything about your Players
